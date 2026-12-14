@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shafna Jaffer – Senior Solution Engineer</title>
+<meta name="description" content="Portfolio of Shafna Jaffer, Senior Solution Engineer and AWS Certified Solutions Architect working in DevOps, CI/CD and production operations.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230B1F4B'/><text x='50' y='68' font-size='56' text-anchor='middle' font-family='Arial' font-weight='700' fill='%23FFC72C'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F4B; --royal:#1D4ED8; --mist:#EAF0FD; --paper:#F7F9FE;
+  --sun:#FFC72C; --sun-deep:#E5A900; --ink:#0A1633; --muted:#4B5B80; --line:#D5DEF2;
+  --h:#0B1F4B; --card:#fff; --btn:#0B1F4B;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --paper:#07122B; --mist:#0F1E44; --ink:#E6ECFA; --muted:#A9B8DA; --line:#26396A;
+  --card:#0C1A3C; --h:#FFFFFF; --royal:#7FA8FF; --btn:#1D4ED8;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px;transition:background .25s,color .25s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);color:var(--h);margin-bottom:28px}
+section{padding:80px 0}
+.alt{background:var(--card)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,31,75,.96);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .logo{font-family:var(--head);font-weight:800;color:var(--sun);text-decoration:none;font-size:1.15rem}
+nav ul{display:flex;gap:22px;list-style:none;padding:0}
+nav ul a{color:#fff;text-decoration:none;font-size:.95rem;font-weight:500;opacity:.88}
+nav ul a:hover{opacity:1;color:var(--sun)}
+.nav-right{display:flex;align-items:center;gap:22px}
+.theme{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:transparent;color:var(--sun);display:grid;place-items:center;cursor:pointer;flex:none}
+.theme:hover{border-color:var(--sun)}
+.theme svg{width:20px;height:20px;fill:currentColor}
+.theme .moon{display:none}
+:root[data-theme="dark"] .theme .sun{display:none}
+:root[data-theme="dark"] .theme .moon{display:block}
+.clink{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;color:var(--royal);padding:6px 0}
+.clink:hover{text-decoration:underline}
+.clink svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--sun);color:var(--navy);font-weight:600;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.menu{display:none;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:transparent;color:var(--sun);place-items:center;cursor:pointer;flex:none}
+.menu:hover{border-color:var(--sun)}
+.menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.menu .x{display:none}
+nav.open .menu .bars{display:none}
+nav.open .menu .x{display:block}
+@media(max-width:760px){
+  .nav-right{gap:12px}
+  .menu{display:grid}
+  nav ul{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy);border-top:1px solid rgba(255,255,255,.15);padding:8px 22px 16px;box-shadow:0 14px 24px rgba(0,0,0,.25)}
+  nav.open ul{display:flex}
+  nav ul li a{display:block;padding:13px 0;font-size:1.05rem;border-bottom:1px solid rgba(255,255,255,.1)}
+  nav ul li:last-child a{border-bottom:none}
+}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:84px 0 96px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2.8rem,8vw,5.4rem);font-weight:800}
+.hero h1 span{display:block;font-size:.42em;font-weight:500;color:var(--sun);margin-top:14px;letter-spacing:-.01em}
+.hero p.lead{max-width:56ch;margin:26px 0 34px;color:#CFDBF7;font-size:1.12rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--body);font-size:1rem;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--sun);color:var(--navy)}
+.btn.primary:hover{background:#ffd556}
+.btn.ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn.ghost:hover{border-color:var(--sun);color:var(--sun)}
+
+/* pipeline: the memorable element */
+.pipeline{display:flex;align-items:center;margin-top:58px;max-width:760px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.9rem;color:#CFDBF7;font-weight:500}
+.dot{width:46px;height:46px;border-radius:50%;border:3px solid var(--sun);display:grid;place-items:center;background:var(--navy);color:var(--sun);font-weight:800;font-family:var(--head);position:relative;z-index:1}
+.link{flex:1;height:3px;background:rgba(255,255,255,.18);position:relative;margin:0 -4px 28px;overflow:hidden;border-radius:3px}
+.link::after{content:"";position:absolute;inset:0;background:var(--sun);transform:translateX(-100%);animation:run 4.8s ease-in-out infinite}
+.link:nth-of-type(2)::after{animation-delay:.9s}
+.link:nth-of-type(3)::after{animation-delay:1.8s}
+.link:nth-of-type(4)::after{animation-delay:2.7s}
+@keyframes run{0%{transform:translateX(-100%)}30%,70%{transform:translateX(0)}100%{transform:translateX(100%)}}
+@media(max-width:560px){.stage span{font-size:.75rem}.dot{width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.link::after{animation:none;transform:none}html{scroll-behavior:auto}.btn:hover{transform:none}}
+
+/* about */
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:start}
+.about p{color:var(--muted);max-width:62ch}
+.facts{background:var(--mist);border-left:5px solid var(--sun);border-radius:6px;padding:22px 24px;display:grid;gap:14px}
+.facts b{display:block;font-family:var(--head);font-size:1.5rem;color:var(--royal);line-height:1.1}
+.facts small{color:var(--muted)}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+/* experience timeline */
+.timeline{position:relative;padding-left:30px;border-left:3px solid var(--royal);display:grid;gap:34px;margin-left:6px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-40px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--sun);border:3px solid var(--navy)}
+.job h3{font-size:1.3rem;color:var(--h)}
+.job .meta{color:var(--royal);font-weight:600;font-size:.95rem;margin:4px 0 10px}
+.job ul{padding-left:20px;color:var(--muted)}
+.job li{margin-bottom:7px;max-width:70ch}
+
+/* skills */
+.band{background:var(--navy);color:#fff}
+.band h2{color:#fff}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 34px}
+.skills h3{font-size:1.05rem;color:var(--sun);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);padding:4px 13px;border-radius:999px;font-size:.92rem}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.project{background:var(--card);border:2px solid var(--line);border-top:6px solid var(--royal);border-radius:10px;padding:26px}
+.project h3{font-size:1.3rem;color:var(--h);margin-bottom:6px}
+.project .stack{color:var(--royal);font-weight:600;font-size:.92rem;margin-bottom:12px}
+.project ul{padding-left:20px;color:var(--muted)}
+.project li{margin-bottom:6px}
+
+/* recognition */
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.award{background:var(--mist);border-radius:10px;padding:22px 24px}
+.award.gold{background:var(--sun);color:var(--navy)}
+.award h3{font-size:1.15rem;margin-bottom:6px}
+.award p{font-size:.96rem;color:var(--muted)}
+.award.gold p{color:#3b3000}
+.edu{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.edu div{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:20px 24px}
+.edu h3{font-size:1.1rem;color:var(--h)}
+.edu p{color:var(--muted);font-size:.95rem}
+
+/* contact */
+.contact{background:var(--mist)}
+.cgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
+.cgrid p{color:var(--muted);margin-bottom:18px}
+.links{display:grid;gap:10px;padding:0;list-style:none}
+.links a{font-weight:600;color:var(--royal)}
+form{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:26px;display:grid;gap:16px}
+label{font-weight:600;font-size:.95rem;color:var(--h);display:grid;gap:6px}
+input,textarea{font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--royal);box-shadow:0 0 0 3px rgba(29,78,216,.18)}
+textarea{min-height:120px;resize:vertical}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--btn);color:#fff;border:none;padding:14px;border-radius:999px;font-weight:600;font-size:1.02rem;cursor:pointer;font-family:var(--body)}
+.wa:hover{filter:brightness(1.15)}
+.wa svg{width:22px;height:22px;fill:var(--sun)}
+.hint{font-size:.88rem;color:var(--muted);margin:0!important}
+.err{color:#B42318;font-size:.9rem;min-height:1.2em;margin:0!important}
+footer{background:var(--navy);color:#9fb2dd;text-align:center;padding:26px 0;font-size:.92rem}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
+if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
+document.documentElement.setAttribute("data-theme",t)})();
+</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Shafna Jaffer</a>
+    <div class="nav-right">
+      <ul id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Toggle light / dark mode">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1ZM4.22 4.22a1 1 0 0 1 1.42 0l1.41 1.42a1 1 0 0 1-1.41 1.41L4.22 5.64a1 1 0 0 1 0-1.42Zm12.73 12.73a1 1 0 0 1 1.41 0l1.42 1.41a1 1 0 1 1-1.42 1.42l-1.41-1.42a1 1 0 0 1 0-1.41ZM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm17 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1ZM4.22 19.78a1 1 0 0 1 0-1.42l1.41-1.41a1 1 0 1 1 1.42 1.41l-1.42 1.42a1 1 0 0 1-1.41 0ZM16.95 7.05a1 1 0 0 1 0-1.41l1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41a1 1 0 0 1-1.41 0Z"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <button class="menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Shafna Jaffer<span>Senior Solution Engineer · DevOps &amp; Site Reliability</span></h1>
+    <p class="lead">I automate releases, keep production healthy and own systems end to end for Expedia Group's global teams. AWS Certified Solutions Architect with 3 years in CI/CD, cloud infrastructure and incident response.</p>
+    <div class="btns">
+      <a class="btn primary" href="#contact">Message me on WhatsApp</a>
+      <a class="btn ghost" href="#experience">See my experience</a>
+    </div>
+    <div class="pipeline" aria-label="Release pipeline: Build, Test, Deploy, Monitor">
+      <div class="stage"><div class="dot">1</div><span>Build</span></div>
+      <div class="link"></div>
+      <div class="stage"><div class="dot">2</div><span>Test</span></div>
+      <div class="link"></div>
+      <div class="stage"><div class="dot">3</div><span>Deploy</span></div>
+      <div class="link"></div>
+      <div class="stage"><div class="dot">4</div><span>Monitor</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I'm a DevOps engineer based in Cochin, Kerala. Day to day I run end-to-end deployment pipelines on AWS, watch application health in Datadog, and handle production incidents through structured root cause analysis.</p>
+      <p style="margin-top:14px">I also have working knowledge of infrastructure as code with CloudFormation and Terraform, and I now work with LLM-based agent workflows. I enjoy turning slow manual processes into reliable automation, and mentoring teammates across time zones.</p>
+    </div>
+    <div class="facts">
+      <div><b>3 years</b><small>in CI/CD, cloud and production operations</small></div>
+      <div><b>70%</b><small>less manual effort on automated deployments</small></div>
+      <div><b>Weekly</b><small>releases, down from every two weeks</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <article class="job">
+        <h3>Senior Engineer IT – AI Agents</h3>
+        <div class="meta">IBS Software, Kochi · Feb 2026 – Present</div>
+        <ul>
+          <li>Performed ground truth verification and validated evaluation reports for LLM-based agent workflows, ensuring data quality and accuracy.</li>
+          <li>Used LangSmith for agent data validation and workflow tracing, improving validation efficiency by 30%, and automated data downloads into structured formats.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Senior Engineer IT – Release Engineering</h3>
+        <div class="meta">IBS Software, Kochi · Dec 2024 – Jan 2026</div>
+        <ul>
+          <li>Independently managed 2–3 standard and 1–2 critical production deployments per month for Expedia's Expweb platform, with zero-downtime releases end to end.</li>
+          <li>Automated legacy deployment workflows using Python and GitHub Actions, cutting manual effort by up to 70% and compressing the release cycle from biweekly to weekly within a 3-day process.</li>
+          <li>Monitored application health with Datadog, detecting anomalies early and keeping post-deployment stability.</li>
+          <li>Provided 24x7 on-call production support, resolving incidents through structured root cause analysis to prevent recurrence.</li>
+          <li>Performed AMI patching through AWS on Linux server environments to remediate vulnerabilities and maintain security compliance.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <h3>Solution Engineer – Content Services</h3>
+        <div class="meta">IBS Software, Kochi · Jul 2023 – Nov 2024</div>
+        <ul>
+          <li>Analyzed legacy VRBO services and engineered equivalent functionality within the Expedia tech stack, migrating and onboarding 2 clients to the new platform.</li>
+          <li>Upgraded Java and Spring Boot for 3 applications using GitHub Copilot, and set up monitoring and alerting with Splunk, Datadog and PagerDuty for faster issue resolution.</li>
+          <li>Collaborated across 3 global time zones and mentored new team members for faster onboarding.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="band">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Cloud</h3><ul class="chips"><li>AWS</li></ul></div>
+      <div><h3>Infrastructure as code</h3><ul class="chips"><li>Terraform</li><li>CloudFormation</li></ul></div>
+      <div><h3>CI/CD</h3><ul class="chips"><li>Jenkins</li><li>GitHub Actions</li><li>Spinnaker</li></ul></div>
+      <div><h3>Containers</h3><ul class="chips"><li>Docker</li><li>Kubernetes</li><li>Helm</li></ul></div>
+      <div><h3>Monitoring and alerting</h3><ul class="chips"><li>Datadog</li><li>Splunk</li><li>PagerDuty</li></ul></div>
+      <div><h3>Systems and code</h3><ul class="chips"><li>Linux</li><li>macOS</li><li>Java</li><li>Python</li></ul></div>
+      <div><h3>AI and tooling</h3><ul class="chips"><li>LangSmith</li><li>Claude Code</li><li>GitHub Copilot</li></ul></div>
+      <div><h3>Collaboration</h3><ul class="chips"><li>Git</li><li>Jira</li><li>ServiceNow</li><li>Confluence</li><li>Slack</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="projects">
+      <article class="project">
+        <h3>CI/CD and Kubernetes deployment</h3>
+        <div class="stack">GitHub Actions, Docker, Kubernetes, Helm</div>
+        <ul>
+          <li>GitHub Actions pipeline that builds, tests, lints and containerizes an app with Docker, then pushes the image to a registry.</li>
+          <li>Deployed on Kubernetes with Deployment, Service and Ingress manifests.</li>
+          <li>Packaged as a Helm chart, with the image tag updated from the pipeline.</li>
+        </ul>
+      </article>
+      <article class="project">
+        <h3>Remote development environment on AWS</h3>
+        <div class="stack">Terraform, AWS</div>
+        <ul>
+          <li>Provisioned an AWS remote development environment with Terraform, defining the infrastructure as code and managing it with plan and apply.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Recognition and education</h2>
+    <div class="awards">
+      <div class="award gold"><h3>AWS Certified Solutions Architect – Associate</h3><p>SAA-C03, Amazon Web Services</p></div>
+      <div class="award"><h3>Team Champ Award (x4)</h3><p>IBS Software, for excellence in deployment automation, CI/CD operations, production stability and documentation.</p></div>
+      <div class="award"><h3>Customer Champ Award</h3><p>IBS Software, for independently managing critical production deployments with repeated client appreciation.</p></div>
+      <div class="award"><h3>Super Squad Recognition</h3><p>IBS Software, for contribution and ideation during internal hackathon initiatives.</p></div>
+    </div>
+    <div class="edu">
+      <div><h3>B.Tech in Computer Science</h3><p>Viswajyothi College of Engineering and Technology, 2019 – 2023 · CGPA 9.32</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Let's talk</h2>
+      <p>Have a role, a project or a question? Send a message and it opens straight in WhatsApp, ready to send.</p>
+      <ul class="links">
+        <li><a class="clink" id="emailLink" href="mailto:shafnajaffer2001@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>shafnajaffer2001@gmail.com</a></li>
+        <li><a class="clink" href="https://www.linkedin.com/in/shafna-jaffer-410a4720a?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg>LinkedIn: Shafna Jaffer</a></li>
+        <li><a class="clink" id="phoneLink" href="tel:+919037227533"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>+91 90372 27533</a></li>
+        <li style="color:var(--muted)">Cochin, Kerala, India</li>
+      </ul>
+    </div>
+    <form id="waForm" novalidate>
+      <label>Your name
+        <input id="name" type="text" autocomplete="name" placeholder="Your name" required>
+      </label>
+      <label>Your message
+        <textarea id="msg" placeholder="Write your message here" required></textarea>
+      </label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="wa" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 3.6 17.06L2 22l5.07-1.56A9.93 9.93 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.43 1.34-1.97 1.4-.5.06-1.13.09-1.82-.12-.42-.14-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.37-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.3.58-.37.78-.37h.56c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.31 2.39 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.18 1.42Z"/></svg>
+        Message me on WhatsApp
+      </button>
+      <p class="hint">Your message is sent as: Hi Shafna, [message], Regards, [name].</p>
+    </form>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer><div class="wrap">© <span id="yr"></span> Shafna Jaffer</div></footer>
+
+<script>
+  var WA_NUMBER = "919037227533"; // country code + number, no + or spaces
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // Theme toggle
+  var root = document.documentElement, themeBtn = document.getElementById("themeBtn");
+  function syncLabel(){ themeBtn.setAttribute("aria-label", root.getAttribute("data-theme") === "dark" ? "Switch to light mode" : "Switch to dark mode"); }
+  syncLabel();
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    syncLabel();
+  });
+
+  // Mobile menu
+  var navEl = document.getElementById("nav"), menuBtn = document.getElementById("menuBtn");
+  function setMenu(open){ navEl.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu"); }
+  menuBtn.addEventListener("click", function(){ setMenu(!navEl.classList.contains("open")); });
+  document.querySelectorAll("#navLinks a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") setMenu(false); });
+
+  // Toast
+  var toastEl = document.getElementById("toast"), toastTimer;
+  function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400); }
+  function copyText(text, done){
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, function(){ toast(text); }); }
+    else { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) { toast(text); } ta.remove(); }
+  }
+
+  // Email and phone: open the mail / call app on phones; on computers fall back to Gmail and copy the number
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var EMAIL = "shafnajaffer2001@gmail.com", PHONE = "+919037227533";
+  document.getElementById("emailLink").addEventListener("click", function (e) {
+    e.preventDefault();
+    if (isMobile) { window.location.href = "mailto:" + EMAIL; }
+    else { window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(EMAIL), "_blank", "noopener"); }
+  });
+  document.getElementById("phoneLink").addEventListener("click", function (e) {
+    e.preventDefault();
+    if (isMobile) { window.location.href = "tel:" + PHONE; }
+    else { copyText(PHONE, function(){ toast("Number copied: +91 90372 27533"); }); }
+  });
+  document.getElementById("waForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    var msg = document.getElementById("msg").value.trim();
+    var err = document.getElementById("err");
+    if (!name || !msg) { err.textContent = "Please enter your name and a message."; return; }
+    err.textContent = "";
+    var text = "Hi Shafna,\n" + msg + "\nRegards,\n" + name;
+    window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+</script>
+</body>
+</html>
